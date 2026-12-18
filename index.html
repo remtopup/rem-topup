@@ -1,106 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="km">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REM TOPUP - Game Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REM TOPUP | Game Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07110d;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#0d2118;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b4932}
-.logo{font-size:25px;font-weight:bold;color:#36e58a}
-.cart{background:#163c29;padding:10px 15px;border-radius:10px}
-.hero{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#123b28,#07110d)}
-.hero h1{font-size:35px;margin:10px}
-.hero p{color:#b8d8c6}
-.hero button,.buy{background:#23d477;color:#062012;border:0;padding:13px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
-section{padding:25px 16px;max-width:1000px;margin:auto}
-h2{color:#39e68a}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.game{background:#10271b;padding:20px;border:1px solid #24553a;border-radius:14px;text-align:center}
-.game .emoji{font-size:42px}
-.game h3{margin:10px 0}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.package{background:#10271b;border:1px solid #24553a;padding:17px;border-radius:12px;text-align:center}
-.package strong{display:block;font-size:20px;margin-bottom:8px}
-.price{color:#39e68a;margin:8px}
-input,select{width:100%;padding:14px;margin:8px 0;background:#10271b;border:1px solid #326448;border-radius:9px;color:white}
-button{cursor:pointer}
-footer{text-align:center;padding:25px;color:#8fa99a;background:#0d2118;margin-top:30px}
-.notice{color:#ffd27d;font-size:13px;line-height:1.6}
+body{margin:0;background:#06160f;color:#fff;font-family:Arial,sans-serif}
+header{height:78px;background:#061b12;display:flex;align-items:center;justify-content:space-around;position:sticky;top:0;z-index:10;border-bottom:1px solid #193c2a}
+.logo{font-size:23px;font-weight:900;color:#fff}.logo span{color:#31db79}
+.menu,.user{font-size:25px;cursor:pointer}.user{background:#079c70;border-radius:30px;padding:10px 17px}
+.banner{margin:12px 3%;padding:35px 15px;border-radius:25px;text-align:center;background:linear-gradient(130deg,#075d36,#10bd72,#b3ed76);color:#06351e;min-height:190px;display:flex;flex-direction:column;justify-content:center;border:2px solid #39df8b}
+.banner h1{font-size:35px;margin:5px;font-weight:1000}.banner p{font-weight:bold;font-size:16px}
+section{padding:15px 3%}h2{font-size:25px;color:#e7f5ed;margin:15px 5px 20px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game{background:#0b2418;border:2px solid #344c50;border-radius:25px;padding:10px;text-align:center;min-width:0}
+.picture{width:100%;aspect-ratio:1/1;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(145deg,#1b70ed,#6cc8ff)}
+.game:nth-child(2) .picture{background:#3158ff}.game:nth-child(3) .picture{background:#b8f4d0}.game:nth-child(4) .picture{background:#252525}.game:nth-child(5) .picture{background:#9d1717}.game:nth-child(6) .picture{background:linear-gradient(135deg,#f6b52c,#d72d17)}.game:nth-child(7) .picture{background:linear-gradient(135deg,#ee9bce,#6934b9)}.game:nth-child(8) .picture{background:linear-gradient(135deg,#f7a52b,#252d40)}.game:nth-child(9) .picture{background:#168bca}
+.game h3{font-size:14px;min-height:34px;margin:12px 0 8px}
+.game button{width:100%;border:0;border-radius:30px;background:linear-gradient(90deg,#20bd91,#00845b);color:white;padding:11px 2px;font-weight:bold;font-size:14px}
+.game button:disabled{background:#303b35;color:#aaa}
+.order{margin:25px 3%;padding:20px;background:#102b1d;border:1px solid #28583d;border-radius:20px}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #42634e;background:#071b11;color:white;font-size:16px}
+.order button{width:100%;padding:14px;background:#12a96e;color:white;border:0;border-radius:12px;font-weight:bold;font-size:16px}
+.note{color:#f5cf83;font-size:12px;line-height:1.5}
+footer{text-align:center;padding:30px;color:#8aa99a}.float{position:fixed;bottom:20px;left:15px;background:#087a50;border-radius:50%;width:65px;height:65px;display:grid;place-items:center;font-size:30px;border:2px solid #36db8c}
+@media(max-width:360px){.games{gap:7px}.game{padding:6px;border-radius:17px}.game h3{font-size:12px}.game button{font-size:11px}.picture{font-size:48px}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">REM TOPUP</div>
-<div class="cart">🛒 កន្ត្រក: <span id="count">0</span></div>
+ <div class="menu" onclick="document.getElementById('games').scrollIntoView()">☰</div>
+ <div class="logo">REM <span>TOPUP</span></div>
+ <div class="menu" aria-label="Search">⌕</div>
+ <div class="user" onclick="document.getElementById('order').scrollIntoView()">♙</div>
 </header>
-
-<div class="hero">
-<h1>WELCOME TO REM TOPUP</h1>
-<p>ហាងលក់ Game Top Up រហ័ស និងងាយស្រួល</p>
-<button onclick="document.getElementById('games').scrollIntoView()">ទិញឥឡូវនេះ</button>
+<div class="banner">
+ <small>WELCOME TO</small><h1>REM TOPUP</h1>
+ <p>GAME TOP UP STORE</p><p>⚡ FAST • SAFE • EASY ⚡</p>
+ <small>YOUR GAMING WORLD STARTS HERE</small>
 </div>
-
 <section id="games">
-<h2>🎮 ជ្រើសរើសហ្គេម</h2>
-<div class="games">
-<div class="game"><div class="emoji">🎮</div><h3>Roblox</h3><button class="buy" onclick="choose('Roblox')">ជ្រើសរើស</button></div>
-<div class="game"><div class="emoji">🔥</div><h3>Free Fire</h3><button class="buy" onclick="choose('Free Fire')">ជ្រើសរើស</button></div>
-<div class="game"><div class="emoji">⚔️</div><h3>Mobile Legends</h3><button class="buy" onclick="choose('Mobile Legends')">ជ្រើសរើស</button></div>
-<div class="game"><div class="emoji">🪖</div><h3>PUBG Mobile</h3><button class="buy" onclick="choose('PUBG Mobile')">ជ្រើសរើស</button></div>
+ <h2>🔥 All Games</h2>
+ <div class="games">
+  <div class="game"><div class="picture">⚔️</div><h3>Mobile Legends</h3><button onclick="choose('Mobile Legends')">TOP-UP</button></div>
+  <div class="game"><div class="picture">◈</div><h3>Robux Login</h3><button onclick="choose('Robux Login')">TOP-UP</button></div>
+  <div class="game"><div class="picture">🎁</div><h3>Robux Gift Card</h3><button onclick="choose('Robux Gift Card')">TOP-UP</button></div>
+  <div class="game"><div class="picture">🚫</div><h3>Robux Send</h3><button disabled>Unavailable</button></div>
+  <div class="game"><div class="picture">🦾</div><h3>Blood Strike</h3><button onclick="choose('Blood Strike')">TOP-UP</button></div>
+  <div class="game"><div class="picture">🔥</div><h3>Free Fire</h3><button onclick="choose('Free Fire')">TOP-UP</button></div>
+  <div class="game"><div class="picture">👑</div><h3>Honor of Kings</h3><button onclick="choose('Honor of Kings')">TOP-UP</button></div>
+  <div class="game"><div class="picture">🎯</div><h3>PUBG Mobile</h3><button onclick="choose('PUBG Mobile')">TOP-UP</button></div>
+  <div class="game"><div class="picture">✈️</div><h3>Telegram</h3><button onclick="choose('Telegram')">TOP-UP</button></div>
+ </div>
+</section>
+<div class="order" id="order">
+ <h2>🛒 Order Now</h2>
+ <input id="game" placeholder="Selected Game" readonly>
+ <input id="username" placeholder="Game Username / Player ID">
+ <select id="package"><option value="">Select Package</option><option>80 Robux</option><option>400 Robux</option><option>800 Robux</option><option>1000 Robux</option><option>Other Package</option></select>
+ <button onclick="sendOrder()">SUBMIT ORDER</button>
+ <p class="note">Demo order only. Payment and order processing are not connected yet. Never enter your game password or OTP.</p>
 </div>
-</section>
-
-<section>
-<h2>💎 Roblox Packages</h2>
-<div class="packages">
-<div class="package"><strong>80 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('80 Robux')">បន្ថែម</button></div>
-<div class="package"><strong>400 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('400 Robux')">បន្ថែម</button></div>
-<div class="package"><strong>800 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('800 Robux')">បន្ថែម</button></div>
-<div class="package"><strong>1000 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('1000 Robux')">បន្ថែម</button></div>
-</div>
-</section>
-
-<section id="order">
-<h2>🛍️ បញ្ជាទិញ</h2>
-<input id="game" placeholder="ឈ្មោះហ្គេម" readonly>
-<input id="item" placeholder="កញ្ចប់ដែលបានជ្រើសរើស" readonly>
-<input id="username" placeholder="Game Username / Player ID">
-<button class="buy" onclick="order()">ផ្ញើការបញ្ជាទិញ</button>
-<p class="notice">សូមកុំបញ្ចូល Password ឬ OTP របស់គណនីហ្គេម។ ការទូទាត់ពិតប្រាកដត្រូវរៀបចំជាមួយហាងជាមុន។</p>
-</section>
-
-<footer>
-<h3>REM TOPUP</h3>
-<p>Thank you for choosing REM TOPUP ❤️</p>
-<p>© 2026 REM TOPUP. All rights reserved.</p>
-</footer>
-
+<footer><h2>REM TOPUP</h2>Thank you for choosing REM TOPUP ❤️<p>© 2026 REM TOPUP</p></footer>
+<div class="float" onclick="document.getElementById('games').scrollIntoView()">🎮</div>
 <script>
-let count=0;
-function choose(name){
-document.getElementById('game').value=name;
-document.getElementById('order').scrollIntoView();
-}
-function add(name){
-count++;
-document.getElementById('count').textContent=count;
-document.getElementById('item').value=name;
-document.getElementById('order').scrollIntoView();
-}
-function order(){
-let game=document.getElementById('game').value;
-let item=document.getElementById('item').value;
-let username=document.getElementById('username').value;
-if(!game||!item||!username){
-alert('សូមជ្រើសរើសហ្គេម កញ្ចប់ និងបញ្ចូល Username!');
-return;
-}
-alert('ការបញ្ជាទិញនេះជាគំរូប៉ុណ្ណោះ។ សូមទាក់ទងហាងដើម្បីបញ្ជាក់តម្លៃ និងការទូទាត់។');
-}
+function choose(name){document.getElementById('game').value=name;document.getElementById('order').scrollIntoView({behavior:'smooth'});}
+function sendOrder(){const game=document.getElementById('game').value;const username=document.getElementById('username').value.trim();const pack=document.getElementById('package').value;if(!game||!username||!pack){alert('Please select a game, enter your Player ID, and choose a package.');return;}alert('This is a demo only. Real order submission and payment are not connected yet.');}
 </script>
 </body>
 </html>
