@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REM TOPUP - Game Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07110d;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#0d2118;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b4932}
+.logo{font-size:25px;font-weight:bold;color:#36e58a}
+.cart{background:#163c29;padding:10px 15px;border-radius:10px}
+.hero{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#123b28,#07110d)}
+.hero h1{font-size:35px;margin:10px}
+.hero p{color:#b8d8c6}
+.hero button,.buy{background:#23d477;color:#062012;border:0;padding:13px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
+section{padding:25px 16px;max-width:1000px;margin:auto}
+h2{color:#39e68a}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.game{background:#10271b;padding:20px;border:1px solid #24553a;border-radius:14px;text-align:center}
+.game .emoji{font-size:42px}
+.game h3{margin:10px 0}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.package{background:#10271b;border:1px solid #24553a;padding:17px;border-radius:12px;text-align:center}
+.package strong{display:block;font-size:20px;margin-bottom:8px}
+.price{color:#39e68a;margin:8px}
+input,select{width:100%;padding:14px;margin:8px 0;background:#10271b;border:1px solid #326448;border-radius:9px;color:white}
+button{cursor:pointer}
+footer{text-align:center;padding:25px;color:#8fa99a;background:#0d2118;margin-top:30px}
+.notice{color:#ffd27d;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">REM TOPUP</div>
+<div class="cart">🛒 កន្ត្រក: <span id="count">0</span></div>
+</header>
+
+<div class="hero">
+<h1>WELCOME TO REM TOPUP</h1>
+<p>ហាងលក់ Game Top Up រហ័ស និងងាយស្រួល</p>
+<button onclick="document.getElementById('games').scrollIntoView()">ទិញឥឡូវនេះ</button>
+</div>
+
+<section id="games">
+<h2>🎮 ជ្រើសរើសហ្គេម</h2>
+<div class="games">
+<div class="game"><div class="emoji">🎮</div><h3>Roblox</h3><button class="buy" onclick="choose('Roblox')">ជ្រើសរើស</button></div>
+<div class="game"><div class="emoji">🔥</div><h3>Free Fire</h3><button class="buy" onclick="choose('Free Fire')">ជ្រើសរើស</button></div>
+<div class="game"><div class="emoji">⚔️</div><h3>Mobile Legends</h3><button class="buy" onclick="choose('Mobile Legends')">ជ្រើសរើស</button></div>
+<div class="game"><div class="emoji">🪖</div><h3>PUBG Mobile</h3><button class="buy" onclick="choose('PUBG Mobile')">ជ្រើសរើស</button></div>
+</div>
+</section>
+
+<section>
+<h2>💎 Roblox Packages</h2>
+<div class="packages">
+<div class="package"><strong>80 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('80 Robux')">បន្ថែម</button></div>
+<div class="package"><strong>400 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('400 Robux')">បន្ថែម</button></div>
+<div class="package"><strong>800 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('800 Robux')">បន្ថែម</button></div>
+<div class="package"><strong>1000 Robux</strong><div class="price">តម្លៃ: សួរហាង</div><button class="buy" onclick="add('1000 Robux')">បន្ថែម</button></div>
+</div>
+</section>
+
+<section id="order">
+<h2>🛍️ បញ្ជាទិញ</h2>
+<input id="game" placeholder="ឈ្មោះហ្គេម" readonly>
+<input id="item" placeholder="កញ្ចប់ដែលបានជ្រើសរើស" readonly>
+<input id="username" placeholder="Game Username / Player ID">
+<button class="buy" onclick="order()">ផ្ញើការបញ្ជាទិញ</button>
+<p class="notice">សូមកុំបញ្ចូល Password ឬ OTP របស់គណនីហ្គេម។ ការទូទាត់ពិតប្រាកដត្រូវរៀបចំជាមួយហាងជាមុន។</p>
+</section>
+
+<footer>
+<h3>REM TOPUP</h3>
+<p>Thank you for choosing REM TOPUP ❤️</p>
+<p>© 2026 REM TOPUP. All rights reserved.</p>
+</footer>
+
+<script>
+let count=0;
+function choose(name){
+document.getElementById('game').value=name;
+document.getElementById('order').scrollIntoView();
+}
+function add(name){
+count++;
+document.getElementById('count').textContent=count;
+document.getElementById('item').value=name;
+document.getElementById('order').scrollIntoView();
+}
+function order(){
+let game=document.getElementById('game').value;
+let item=document.getElementById('item').value;
+let username=document.getElementById('username').value;
+if(!game||!item||!username){
+alert('សូមជ្រើសរើសហ្គេម កញ្ចប់ និងបញ្ចូល Username!');
+return;
+}
+alert('ការបញ្ជាទិញនេះជាគំរូប៉ុណ្ណោះ។ សូមទាក់ទងហាងដើម្បីបញ្ជាក់តម្លៃ និងការទូទាត់។');
+}
+</script>
+</body>
+</html>
